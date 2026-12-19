@@ -50,7 +50,7 @@ minimapFrame:SetScript("OnEvent", function(self)
             -- Description
             local descLabel = sc:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
             descLabel:SetPoint("TOPLEFT", 20, y)
-            descLabel:SetText("|cffff66cc" .. (avlAPI.L and avlAPI.L("VL_SECTION_DESC") or ns.L("VL_SECTION_DESC")) .. "|r")
+            descLabel:SetText("|cffff66cc" .. ns.L("VL_SECTION_DESC") .. "|r")
             y = y - 24
 
             -- Bouton "Ouvrir les paramètres ViewerLog" (à droite de la description)

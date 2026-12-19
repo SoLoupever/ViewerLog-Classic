@@ -71,6 +71,7 @@ ns.locales["frFR"] = {
     DEP_RECETTE          = "Recettes |cff4ade80(ViewerLog_Recette)|r",
     -- Colonne AltViewerLog (droite)
     DEP_AVL_CORE         = "AltViewerLog |cff4da6ff(cœur)|r",
+    DEP_AVL_INV          = "Inventaire |cff4da6ff(AltViewerLog_Inventory)|r",
     DEP_AVL_GUILD        = "Guilde |cff4a9eff(AltViewerLog_GuildeLog)|r",
     DEP_AVL_REPUT        = "Réputations |cffb45cff(AltViewerLog_Reput)|r",
     DEP_AVL_PROF         = "Métiers |cff4ade80(AltViewerLog_Professions)|r",
@@ -97,11 +98,12 @@ ns.locales["frFR"] = {
     VL_OPEN_SETTINGS_BTN = "Ouvrir les paramètres ViewerLog",
 }
 
--- Traduction : langue choisie dans AltViewerLog si dispo, sinon celle du client.
+-- Langue du client, repli enUS.
+local active, base
 function ns.L(key)
-    local lang = (_G.AltViewerLogDB and _G.AltViewerLogDB.settings
-                  and _G.AltViewerLogDB.settings.lang)
-                 or GetLocale()
-    local t = ns.locales[lang] or ns.locales["frFR"]
-    return t[key] or ("[VL:" .. key .. "]")
+    if not active then
+        base   = ns.locales["enUS"]
+        active = ns.locales[GetLocale()] or base
+    end
+    return active[key] or base[key] or ("[VL:" .. key .. "]")
 end

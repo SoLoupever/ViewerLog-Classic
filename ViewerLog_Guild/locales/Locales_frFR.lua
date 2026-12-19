@@ -9,10 +9,12 @@ ns.locales["frFR"] = {
     GUILD_TAB_FALLBACK = "Onglet ",
 }
 
+-- Langue du client, repli enUS.
+local active, base
 function ns.L(key)
-    local lang = (_G.AltViewerLogDB and _G.AltViewerLogDB.settings
-                  and _G.AltViewerLogDB.settings.lang)
-                 or GetLocale()
-    local t = ns.locales[lang] or ns.locales["frFR"]
-    return t[key] or ("[VLG:" .. key .. "]")
+    if not active then
+        base   = ns.locales["enUS"]
+        active = ns.locales[GetLocale()] or base
+    end
+    return active[key] or base[key] or ("[VLG:" .. key .. "]")
 end

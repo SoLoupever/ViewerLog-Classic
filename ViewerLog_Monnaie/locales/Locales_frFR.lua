@@ -9,9 +9,12 @@ ns.locales["frFR"] = {
     TT_TOTAL      = "Total",
 }
 
--- Traduction : langue AltViewerLog si dispo, sinon client ; repli enUS puis tag.
+-- Langue du client, repli enUS.
+local active, base
 function ns.L(key)
-    local lang = (_G.AltViewerLogDB and _G.AltViewerLogDB.settings and _G.AltViewerLogDB.settings.lang) or GetLocale()
-    local tbl = ns.locales[lang] or ns.locales["enUS"]
-    return (tbl and tbl[key]) or (ns.locales["enUS"] and ns.locales["enUS"][key]) or ("[VLM:" .. tostring(key) .. "]")
+    if not active then
+        base   = ns.locales["enUS"]
+        active = ns.locales[GetLocale()] or base
+    end
+    return active[key] or base[key] or ("[VLM:" .. key .. "]")
 end

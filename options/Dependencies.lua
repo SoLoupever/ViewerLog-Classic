@@ -34,6 +34,7 @@ local VL_MODULES = {
 -- données du cœur ViewerLog) : il reste donc purement à droite.
 local AVL_MODULES = {
     { avlName = "AltViewerLog",             labelKey = "DEP_AVL_CORE"  },
+    { avlName = "AltViewerLog_Inventory",   labelKey = "DEP_AVL_INV"   },
     { avlName = "AltViewerLog_GuildeLog",   labelKey = "DEP_AVL_GUILD" },
     { avlName = "AltViewerLog_Reput",       labelKey = "DEP_AVL_REPUT" },
     { avlName = "AltViewerLog_Professions", labelKey = "DEP_AVL_PROF"  },

@@ -4,16 +4,6 @@ local addonName, ns = ...
 -- Au survol d'une faction (fenêtre native), ajoute au tooltip le perso
 -- du compte le plus avancé. Lecture seule, additif (OnEnter natif).
 
-local LOCALES = {
-    frFR = { BEST_CHAR = "Plus avancé :", CHAR = "%s (%s)" },
-    enUS = { BEST_CHAR = "Most advanced:", CHAR = "%s (%s)" },
-}
-local function T()
-    local lang = (ViewerLogDB and ViewerLogDB.settings and ViewerLogDB.settings.lang)
-                 or GetLocale()
-    return LOCALES[lang] or LOCALES.enUS
-end
-
 -- Comparaison par palier strict (renom/réaction, puis paragon).
 local function IsMoreAdvanced(d, best)
     if not best then return true end
@@ -75,11 +65,10 @@ local function AppendBestCharLine(tooltip, fid, isAccountWide)
     local myRealm, myName = _G.ViewerLogAPI.GetPlayerIdentity()
     if bChar == myName and bRealm == myRealm then return end
 
-    local t  = T()
     local cc = (bClass and RAID_CLASS_COLORS and RAID_CLASS_COLORS[bClass])
                or NORMAL_FONT_COLOR
     tooltip:AddLine(" ")
-    tooltip:AddDoubleLine(t.BEST_CHAR, t.CHAR:format(bChar, bRealm),
+    tooltip:AddDoubleLine(ns.L("TT_BEST_CHAR"), ("%s (%s)"):format(bChar, bRealm),
         0.70, 0.70, 0.70, cc.r, cc.g, cc.b)
     tooltip:AddLine(RankLabel(bData), 0.70, 0.70, 0.70)
     tooltip:Show()
