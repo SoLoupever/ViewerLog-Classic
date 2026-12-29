@@ -1,0 +1,9 @@
+## Interface: 11508, 11509, 16001, 20505, 20506, 30405, 38002, 40402, 50503, 50504
+## Title: ViewerLog-Classic |cff9955ff[Infobulle]|r
+## Notes: Infobulle d'objet ViewerLog : possession multi-personnages (sacs, banque, courrier, guildes).
+## Author: SoLoup_ever
+## Version: 0.9.1
+## Dependencies: ViewerLog-Classic
+## IconTexture: Interface\AddOns\ViewerLog-Classic\Assets\logo_vl.blp
+
+Hook.lua

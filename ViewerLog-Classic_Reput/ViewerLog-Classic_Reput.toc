@@ -1,0 +1,29 @@
+## Interface: 11508, 11509, 16001, 20505, 20506, 30405, 38002, 40402, 50503, 50504
+## Title: ViewerLog-Classic |cff9955ff[Réputations]|r
+## Notes: Scan des réputations pour ViewerLog
+## Author: SoLoup_ever
+## Version: 0.9.1
+## IconTexture: Interface\AddOns\ViewerLog-Classic/Assets/logo_vl.blp
+## RequiredDeps: ViewerLog-Classic
+
+## ── LOCALISATION ─────────────────────────────────────────────────
+locales\Locales_frFR.lua
+locales\Locales_enUS.lua
+locales\Locales_deDE.lua
+locales\Locales_esES.lua
+locales\Locales_esMX.lua
+locales\Locales_itIT.lua
+locales\Locales_koKR.lua
+locales\Locales_ptBR.lua
+locales\Locales_ruRU.lua
+locales\Locales_zhCN.lua
+locales\Locales_zhTW.lua
+
+## ── SCANNER ──────────────────────────────────────────────────────
+scanner\Reputation.lua
+
+## ── INTERFACE (infobulle réputation Blizzard native) ─────────────
+ui\BlizzReputTooltip.lua
+
+## ── INIT — Chargé en dernier ─────────────────────────────────────
+Init.lua

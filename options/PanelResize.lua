@@ -3,7 +3,7 @@ local addonName, ns = ...
 -- Poignée de redimensionnement du panneau de paramètres (bas-droite).
 -- Taille calculée à la main depuis le delta curseur (pas de StartSizing) :
 -- bornes appliquées à chaque frame de drag, OnUpdate actif seulement
--- pendant le geste. Taille persistée dans ViewerLogDB.settings.
+-- pendant le geste. Taille persistée dans ViewerLogClassicDB.settings.
 
 ns.UI = ns.UI or {}
 
@@ -34,9 +34,9 @@ function ns.UI.MakeResizeGrip(panel, minW, minH, maxW, maxH, onResizeStop)
 
     local function Stop()
         grip:SetScript("OnUpdate", nil)
-        ViewerLogDB.settings = ViewerLogDB.settings or {}
-        ViewerLogDB.settings.panelWidth  = panel:GetWidth()
-        ViewerLogDB.settings.panelHeight = panel:GetHeight()
+        ViewerLogClassicDB.settings = ViewerLogClassicDB.settings or {}
+        ViewerLogClassicDB.settings.panelWidth  = panel:GetWidth()
+        ViewerLogClassicDB.settings.panelHeight = panel:GetHeight()
         if onResizeStop then onResizeStop() end
     end
 

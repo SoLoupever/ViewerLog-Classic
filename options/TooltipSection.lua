@@ -1,7 +1,7 @@
 local addonName, ns = ...
 
 -- Section Infobulle de l'onglet Général : carte on/off, cases d'affichage, aperçu.
--- Les clés hide* gardent leur nom dans ViewerLogDB.settings (case cochée = affiché).
+-- Les clés hide* gardent leur nom dans ViewerLogClassicDB.settings (case cochée = affiché).
 
 ns.UI = ns.UI or {}
 

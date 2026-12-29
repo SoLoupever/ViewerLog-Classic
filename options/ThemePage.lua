@@ -1,7 +1,7 @@
 local addonName, ns = ...
 
 -- Onglet Thème : une ligne par thème enregistré (cf. Theme.lua).
--- Choix stocké dans ViewerLogDB.settings.theme.
+-- Choix stocké dans ViewerLogClassicDB.settings.theme.
 
 ns.UI = ns.UI or {}
 

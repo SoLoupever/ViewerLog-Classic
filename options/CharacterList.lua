@@ -72,7 +72,7 @@ function ns.UI.BuildCharacterList(block, colWidth)
 
     local function Populate()
         local rows = {}
-        for realmName, realmData in pairs(ViewerLogDB) do
+        for realmName, realmData in pairs(ViewerLogClassicDB) do
             if ns.IsRealm(realmName, realmData) then
                 for charName, data in pairs(realmData) do
                     if type(data) == "table" then

@@ -10,35 +10,35 @@ ns.UI = ns.UI or {}
 -- Deux colonnes indépendantes :
 --   · Gauche  = modules ViewerLog (ViewerLog_X). Basculer une case ici
 --     agit AUSSI sur le module AltViewerLog associé (avlName) :
---       - décocher ViewerLog_Guild → décoche AltViewerLog_GuildeLog (cascade)
---       - cocher   ViewerLog_Guild → coche   AltViewerLog_GuildeLog (symétrique)
+--       - décocher ViewerLog-Classic_Guild → décoche AltViewerLog-Classic_GuildeLog (cascade)
+--       - cocher   ViewerLog-Classic_Guild → coche   AltViewerLog-Classic_GuildeLog (symétrique)
 --   · Droite  = AltViewerLog + ses modules (AltViewerLog_X). Basculer une
 --     case ici n'agit QUE sur ce module Alt, sans jamais toucher ViewerLog.
 -- L'activation/désactivation d'un addon ne prend effet qu'au /reload
 -- suivant → popup VL_RELOAD_UI après chaque bascule.
 -- avlName = contrepartie AltViewerLog à faire suivre (cascade/symétrie).
 -- Monnaie et Recette n'ont PAS d'addon AltViewerLog_* dédié (la partie
--- recettes vit dans AltViewerLog_Professions) → avlName = nil.
+-- recettes vit dans AltViewerLog-Classic_Professions) → avlName = nil.
 local VL_MODULES = {
-    { vlName = "ViewerLog_Items",       avlName = nil,                        labelKey = "DEP_ITEMS"   },
-    { vlName = "ViewerLog_Tooltip",     avlName = nil,                        labelKey = "DEP_TOOLTIP" },
-    { vlName = "ViewerLog_Guild",       avlName = "AltViewerLog_GuildeLog",   labelKey = "DEP_GUILD"   },
-    { vlName = "ViewerLog_Reput",       avlName = "AltViewerLog_Reput",       labelKey = "DEP_REPUT"   },
-    { vlName = "ViewerLog_Professions", avlName = "AltViewerLog_Professions", labelKey = "DEP_PROF"    },
-    { vlName = "ViewerLog_Monnaie",     avlName = nil,                        labelKey = "DEP_MONNAIE" },
-    { vlName = "ViewerLog_Recette",     avlName = nil,                        labelKey = "DEP_RECETTE" },
+    { vlName = "ViewerLog-Classic_Items",       avlName = nil,                        labelKey = "DEP_ITEMS"   },
+    { vlName = "ViewerLog-Classic_Tooltip",     avlName = nil,                        labelKey = "DEP_TOOLTIP" },
+    { vlName = "ViewerLog-Classic_Guild",       avlName = "AltViewerLog-Classic_GuildeLog",   labelKey = "DEP_GUILD"   },
+    { vlName = "ViewerLog-Classic_Reput",       avlName = "AltViewerLog-Classic_Reput",       labelKey = "DEP_REPUT"   },
+    { vlName = "ViewerLog-Classic_Professions", avlName = "AltViewerLog-Classic_Professions", labelKey = "DEP_PROF"    },
+    { vlName = "ViewerLog-Classic_Monnaie",     avlName = nil,                        labelKey = "DEP_MONNAIE" },
+    { vlName = "ViewerLog-Classic_Recette",     avlName = nil,                        labelKey = "DEP_RECETTE" },
 }
 
 -- Colonne droite : uniquement les addons AltViewerLog qui existent réellement
 -- (cœur + plugins). Graphique n'a pas de contrepartie ViewerLog (il lit les
 -- données du cœur ViewerLog) : il reste donc purement à droite.
 local AVL_MODULES = {
-    { avlName = "AltViewerLog",             labelKey = "DEP_AVL_CORE"  },
-    { avlName = "AltViewerLog_Inventory",   labelKey = "DEP_AVL_INV"   },
-    { avlName = "AltViewerLog_GuildeLog",   labelKey = "DEP_AVL_GUILD" },
-    { avlName = "AltViewerLog_Reput",       labelKey = "DEP_AVL_REPUT" },
-    { avlName = "AltViewerLog_Professions", labelKey = "DEP_AVL_PROF"  },
-    { avlName = "AltViewerLog_Graph",       labelKey = "DEP_AVL_GRAPH" },
+    { avlName = "AltViewerLog-Classic",     labelKey = "DEP_AVL_CORE"  },
+    { avlName = "AltViewerLog-Classic_Inventory",   labelKey = "DEP_AVL_INV"   },
+    { avlName = "AltViewerLog-Classic_GuildeLog",   labelKey = "DEP_AVL_GUILD" },
+    { avlName = "AltViewerLog-Classic_Reput",       labelKey = "DEP_AVL_REPUT" },
+    { avlName = "AltViewerLog-Classic_Professions", labelKey = "DEP_AVL_PROF"  },
+    { avlName = "AltViewerLog-Classic_Graph",       labelKey = "DEP_AVL_GRAPH" },
 }
 
 -- L'addon existe-t-il dans la liste (installé, activé ou non) ?

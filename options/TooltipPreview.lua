@@ -40,7 +40,7 @@ function ns.UI.BuildTooltipPreview(parent, anchor, ax, ay, aw, ah)
     totR:SetText("|cffffffff10|r")
 
     frame.Refresh = function()
-        local s = ViewerLogDB and ViewerLogDB.settings or {}
+        local s = ViewerLogClassicDB and ViewerLogClassicDB.settings or {}
 
         local realmPart = ""
         if not s.hideRealmTooltip then

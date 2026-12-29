@@ -4,7 +4,7 @@ ns.locales = {}
 
 -- ── Français ─────────────────────────────────────────
 ns.locales["frFR"] = {
-    -- ── Infobulle d'objet (addon ViewerLog_Tooltip) ─────────────
+    -- ── Infobulle d'objet (addon ViewerLog-Classic_Tooltip) ─────────────
     TT_OWNED_BY = "Possédé par",
     TT_BAG      = "Sac",
     TT_BANK     = "Banque",
@@ -15,7 +15,7 @@ ns.locales["frFR"] = {
     -- ── Commandes slash /vl ──────────────────────────────────────
     SLASH_SCAN_DONE          = "Scan inventaire effectué.",
     SLASH_REPUT_SCAN_DONE    = "Scan réputations effectué.",
-    SLASH_REPUT_NONE         = "Dépendance ViewerLog_Reput non installée.",
+    SLASH_REPUT_NONE         = "Dépendance ViewerLog-Classic_Reput non installée.",
     SLASH_GUILD_SCAN_STARTED = "Scan coffre de guilde lancé.",
     SLASH_GUILD_SCAN_DONE    = "Scan coffre de guilde terminé.",
     SLASH_GUILD_NONE_OPEN    = "Aucun coffre de guilde ouvert.",
@@ -62,22 +62,22 @@ ns.locales["frFR"] = {
     SECTION_DEP_VL       = "ViewerLog",
     SECTION_DEP_AVL      = "AltViewerLog",
 
-    DEP_ITEMS            = "Objets |cffb45cff(ViewerLog_Items)|r",
-    DEP_TOOLTIP          = "Infobulle |cffb45cff(ViewerLog_Tooltip)|r",
-    DEP_GUILD            = "Guilde |cff4a9eff(ViewerLog_Guild)|r",
-    DEP_REPUT            = "Réputations |cffb45cff(ViewerLog_Reput)|r",
-    DEP_PROF             = "Métiers |cff4ade80(ViewerLog_Professions)|r",
-    DEP_MONNAIE          = "Monnaies |cffb45cff(ViewerLog_Monnaie)|r",
-    DEP_RECETTE          = "Recettes |cff4ade80(ViewerLog_Recette)|r",
+    DEP_ITEMS            = "Objets |cffb45cff(ViewerLog-Classic_Items)|r",
+    DEP_TOOLTIP          = "Infobulle |cffb45cff(ViewerLog-Classic_Tooltip)|r",
+    DEP_GUILD            = "Guilde |cff4a9eff(ViewerLog-Classic_Guild)|r",
+    DEP_REPUT            = "Réputations |cffb45cff(ViewerLog-Classic_Reput)|r",
+    DEP_PROF             = "Métiers |cff4ade80(ViewerLog-Classic_Professions)|r",
+    DEP_MONNAIE          = "Monnaies |cffb45cff(ViewerLog-Classic_Monnaie)|r",
+    DEP_RECETTE          = "Recettes |cff4ade80(ViewerLog-Classic_Recette)|r",
     -- Colonne AltViewerLog (droite)
     DEP_AVL_CORE         = "AltViewerLog |cff4da6ff(cœur)|r",
-    DEP_AVL_INV          = "Inventaire |cff4da6ff(AltViewerLog_Inventory)|r",
-    DEP_AVL_GUILD        = "Guilde |cff4a9eff(AltViewerLog_GuildeLog)|r",
-    DEP_AVL_REPUT        = "Réputations |cffb45cff(AltViewerLog_Reput)|r",
-    DEP_AVL_PROF         = "Métiers |cff4ade80(AltViewerLog_Professions)|r",
-    DEP_AVL_GRAPH        = "Graphique |cff4da6ff(AltViewerLog_Graph)|r",
-    DEP_AVL_MONNAIE      = "Monnaies |cffb45cff(AltViewerLog_Monnaie)|r",
-    DEP_AVL_RECETTE      = "Recettes |cff4ade80(AltViewerLog_Recette)|r",
+    DEP_AVL_INV          = "Inventaire |cff4da6ff(AltViewerLog-Classic_Inventory)|r",
+    DEP_AVL_GUILD        = "Guilde |cff4a9eff(AltViewerLog-Classic_GuildeLog)|r",
+    DEP_AVL_REPUT        = "Réputations |cffb45cff(AltViewerLog-Classic_Reput)|r",
+    DEP_AVL_PROF         = "Métiers |cff4ade80(AltViewerLog-Classic_Professions)|r",
+    DEP_AVL_GRAPH        = "Graphique |cff4da6ff(AltViewerLog-Classic_Graph)|r",
+    DEP_AVL_MONNAIE      = "Monnaies |cffb45cff(AltViewerLog-Classic_Monnaie)|r",
+    DEP_AVL_RECETTE      = "Recettes |cff4ade80(AltViewerLog-Classic_Recette)|r",
     DEP_VL_TIP           = "Active ou désactive ce module ViewerLog, ainsi que le module AltViewerLog associé.\n|cffaaaaaa(Nécessite un /reload)|r",
     DEP_AVL_TIP          = "Active ou désactive uniquement ce module AltViewerLog, sans toucher à ViewerLog.\n|cffaaaaaa(Nécessite un /reload)|r",
     DEP_TIP              = "Active ou désactive cette dépendance, ainsi que le plugin AltViewerLog associé.\n|cffaaaaaa(Nécessite un /reload)|r",
@@ -88,7 +88,7 @@ ns.locales["frFR"] = {
     POPUP_RELOAD_TEXT    = "Ce changement nécessite un rechargement de l'interface pour prendre effet.\nRecharger maintenant ?",
     POPUP_RELOAD_BTN1    = "Recharger",
     POPUP_RELOAD_BTN2    = "Plus tard",
-    POPUP_DEL_CHAR_TEXT  = "Supprimer |cffffff00%s|r de ViewerLogDB ?\n|cffaaaaaa(irréversible)|r",
+    POPUP_DEL_CHAR_TEXT  = "Supprimer |cffffff00%s|r de ViewerLogClassicDB ?\n|cffaaaaaa(irréversible)|r",
     POPUP_DEL_GUILD_TEXT = "Supprimer le coffre de guilde\n|cffffff00%s|r ?\n|cffaaaaaa(irréversible)|r",
 
     MINIMAP_TT_CLICK     = "Clic gauche : Paramètres",

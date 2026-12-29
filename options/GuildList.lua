@@ -53,8 +53,8 @@ function ns.UI.BuildGuildList(block, colX)
 
     local function Populate()
         local rows = {}
-        if ViewerLogDB.guilds then
-            for key, gData in pairs(ViewerLogDB.guilds) do
+        if ViewerLogClassicDB.guilds then
+            for key, gData in pairs(ViewerLogClassicDB.guilds) do
                 if type(gData) == "table" then
                     rows[#rows + 1] = { key = key, data = gData }
                 end

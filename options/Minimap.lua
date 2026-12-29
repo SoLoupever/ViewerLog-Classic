@@ -10,12 +10,12 @@ minimapFrame:RegisterEvent("PLAYER_LOGIN")
 minimapFrame:SetScript("OnEvent", function(self)
     self:UnregisterAllEvents()
 
-    ViewerLogDB.settings         = ViewerLogDB.settings or {}
-    ViewerLogDB.settings.minimap = ViewerLogDB.settings.minimap or {}
+    ViewerLogClassicDB.settings         = ViewerLogClassicDB.settings or {}
+    ViewerLogClassicDB.settings.minimap = ViewerLogClassicDB.settings.minimap or {}
 
     local ldbObj = {
         type  = "launcher",
-        icon  = "Interface\\AddOns\\ViewerLog\\logo_vl.blp",
+        icon  = "Interface\\AddOns\\ViewerLog-Classic\\Assets\\logo_vl.blp",
         OnClick = function(_, btn)
             if btn == "LeftButton" then ns.UI.TogglePanel() end
         end,
@@ -26,9 +26,13 @@ minimapFrame:SetScript("OnEvent", function(self)
     }
 
     local LibStub   = _G.LibStub
+    local LDB       = LibStub and LibStub("LibDataBroker-1.1", true)
     local LibDBIcon = LibStub and LibStub("LibDBIcon-1.0", true)
-    if LibDBIcon then
-        LibDBIcon:Register("ViewerLog", ldbObj, ViewerLogDB.settings.minimap)
+    if LDB and LibDBIcon then
+        -- LibDBIcon attend un objet LibDataBroker (nil si le nom est déjà pris)
+        local broker = LDB:NewDataObject("ViewerLog", ldbObj)
+            or LDB:GetDataObjectByName("ViewerLog")
+        LibDBIcon:Register("ViewerLog", broker, ViewerLogClassicDB.settings.minimap)
     end
 
     -- Remplace l'ouverture Blizzard

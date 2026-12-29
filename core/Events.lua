@@ -2,7 +2,7 @@ local addonName, ns = ...
 
 -- Events : socle du noyau (identité, équipement, XP, guilde).
 -- Objets, réputation, métiers et coffre de guilde ont leur propre event frame
--- dans leur dépendance ; ils ne partagent que ViewerLogDB / _G.ViewerLogAPI.
+-- dans leur dépendance ; ils ne partagent que ViewerLogClassicDB / _G.ViewerLogAPI.
 
 local frame = CreateFrame("Frame", "ViewerLog_EventFrame")
 
@@ -35,7 +35,7 @@ frame:SetScript("OnEvent", function(self, event, ...)
 
     -- ── Connexion ────────────────────────────────────────────
     if event == "PLAYER_LOGIN" then
-        ViewerLogDB.settings = ViewerLogDB.settings or {}
+        ViewerLogClassicDB.settings = ViewerLogClassicDB.settings or {}
 
     -- ── Entrée dans le monde ─────────────────────────────────
     elseif event == "PLAYER_ENTERING_WORLD" then

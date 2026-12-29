@@ -2,16 +2,16 @@ local addonName, ns = ...
 
 -- Init : namespace, base de données et utilitaires partagés.
 
-ViewerLogDB = ViewerLogDB or {}
+ViewerLogClassicDB = ViewerLogClassicDB or {}
 
 -- Table publique, peuplée par api/API.lua une fois les scanners chargés.
 _G.ViewerLogAPI = {}
 
 -- Version du contrat d'API publique (≠ version .toc). À incrémenter sur
--- tout changement cassant de l'API ou du format ViewerLogDB.
+-- tout changement cassant de l'API ou du format ViewerLogClassicDB.
 ns.API_VERSION = 2
 
--- ── Clés réservées dans ViewerLogDB (non-realms) ────────────
+-- ── Clés réservées dans ViewerLogClassicDB (non-realms) ────────────
 
 local RESERVED_KEYS = {
     settings                = true,
@@ -76,9 +76,9 @@ end
 function ns.GetCurrentCharData()
     local realm, player = ns.GetPlayerIdentity()
     if not realm then return nil, nil, nil end
-    ViewerLogDB[realm]         = ViewerLogDB[realm] or {}
-    ViewerLogDB[realm][player] = ViewerLogDB[realm][player] or {}
-    return ViewerLogDB[realm][player], realm, player
+    ViewerLogClassicDB[realm]         = ViewerLogClassicDB[realm] or {}
+    ViewerLogClassicDB[realm][player] = ViewerLogClassicDB[realm][player] or {}
+    return ViewerLogClassicDB[realm][player], realm, player
 end
 
 -- ── Commandes slash ──────────────────────────────────────────

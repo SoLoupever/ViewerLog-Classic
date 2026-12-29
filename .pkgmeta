@@ -1,13 +1,14 @@
-package-as: ViewerLog
+package-as: ViewerLog-Classic
 
 move-folders:
-  ViewerLog/ViewerLog_Guild: ViewerLog_Guild
-  ViewerLog/ViewerLog_Items: ViewerLog_Items
-  ViewerLog/ViewerLog_Monnaie: ViewerLog_Monnaie
-  ViewerLog/ViewerLog_Professions: ViewerLog_Professions
-  ViewerLog/ViewerLog_Recette: ViewerLog_Recette
-  ViewerLog/ViewerLog_Reput: ViewerLog_Reput
-  ViewerLog/ViewerLog_Tooltip: ViewerLog_Tooltip
+  ViewerLog-Classic/ViewerLog-Classic_Guild: ViewerLog-Classic_Guild
+  ViewerLog-Classic/ViewerLog-Classic_Items: ViewerLog-Classic_Items
+  ViewerLog-Classic/ViewerLog-Classic_Monnaie: ViewerLog-Classic_Monnaie
+  ViewerLog-Classic/ViewerLog-Classic_Professions: ViewerLog-Classic_Professions
+  ViewerLog-Classic/ViewerLog-Classic_Recette: ViewerLog-Classic_Recette
+  ViewerLog-Classic/ViewerLog-Classic_Reput: ViewerLog-Classic_Reput
+  ViewerLog-Classic/ViewerLog-Classic_Tooltip: ViewerLog-Classic_Tooltip
+  ViewerLog-Classic/ViewerLog: ViewerLog
 
 ignore:
   - .github

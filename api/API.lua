@@ -12,7 +12,7 @@ end
 -- ── État général ──────────────────────────────────────────────────
 
 function ns.IsReady()
-    return ViewerLogDB ~= nil
+    return ViewerLogClassicDB ~= nil
 end
 
 function ns.OpenOptionsPanel()
@@ -48,7 +48,7 @@ end
 
 -- cb(charName, realmName, charData) pour chaque personnage connu.
 function ns.ForEachCharacter(cb)
-    for realmName, realmData in pairs(ViewerLogDB) do
+    for realmName, realmData in pairs(ViewerLogClassicDB) do
         if ns.IsRealm(realmName, realmData) then
             for charName, charData in pairs(realmData) do
                 if type(charData) == "table" then cb(charName, realmName, charData) end
@@ -60,7 +60,7 @@ end
 -- Liste des clés "Nom@Realm".
 function ns.GetAllCharacters()
     local list = {}
-    for realmName, realmData in pairs(ViewerLogDB) do
+    for realmName, realmData in pairs(ViewerLogClassicDB) do
         if ns.IsRealm(realmName, realmData) then
             for charName, charData in pairs(realmData) do
                 if type(charData) == "table" then
@@ -75,11 +75,11 @@ end
 function ns.GetCharacterByKey(key)
     local charName, realmName = SplitKey(key)
     if not charName then return nil end
-    return ViewerLogDB[realmName] and ViewerLogDB[realmName][charName]
+    return ViewerLogClassicDB[realmName] and ViewerLogClassicDB[realmName][charName]
 end
 
 function ns.GetCharacter(charName, realmName)
-    return ViewerLogDB[realmName] and ViewerLogDB[realmName][charName]
+    return ViewerLogClassicDB[realmName] and ViewerLogClassicDB[realmName][charName]
 end
 
 -- ── Or (en cuivres) ───────────────────────────────────────────────
@@ -93,21 +93,21 @@ end
 -- Format : { ["NomGuilde@Realm"] = { guildName, realm, scanTime, tabs } }
 
 function ns.GetAllGuilds()
-    return ViewerLogDB.guilds
+    return ViewerLogClassicDB.guilds
 end
 
 function ns.GetGuild(guildKey)
-    return ViewerLogDB.guilds and ViewerLogDB.guilds[guildKey]
+    return ViewerLogClassicDB.guilds and ViewerLogClassicDB.guilds[guildKey]
 end
 
 -- Réimplémentée ici (et non déléguée à ViewerLog_Guild) pour rester
 -- fonctionnelle même sans cette dépendance : nettoyage de données résiduelles.
 -- Notifie les modules (GUILD_DELETED).
 function ns.DeleteGuildData(guildKey)
-    if not guildKey or not ViewerLogDB.guilds or not ViewerLogDB.guilds[guildKey] then
+    if not guildKey or not ViewerLogClassicDB.guilds or not ViewerLogClassicDB.guilds[guildKey] then
         return false
     end
-    ViewerLogDB.guilds[guildKey] = nil
+    ViewerLogClassicDB.guilds[guildKey] = nil
     Fire("GUILD_DELETED", guildKey)
     return true
 end
@@ -137,10 +137,10 @@ end
 -- Supprime un perso et notifie les modules (CHARACTER_DELETED).
 function ns.DeleteCharacter(realm, char)
     if not realm or not char then return false end
-    if ViewerLogDB[realm] and ViewerLogDB[realm][char] then
-        ViewerLogDB[realm][char] = nil
-        if not next(ViewerLogDB[realm]) then
-            ViewerLogDB[realm] = nil
+    if ViewerLogClassicDB[realm] and ViewerLogClassicDB[realm][char] then
+        ViewerLogClassicDB[realm][char] = nil
+        if not next(ViewerLogClassicDB[realm]) then
+            ViewerLogClassicDB[realm] = nil
         end
         Fire("CHARACTER_DELETED", realm, char)
         return true

@@ -15,14 +15,14 @@ local DEL_RED = { 0.55, 0.08, 0.08 }
 local DEL_HOV = { 0.80, 0.15, 0.15 }
 local CHECK_TEX = "Interface\\Buttons\\UI-CheckBox-Check"
 
--- ── Réglages (registre unique : ViewerLogDB.settings) ───────
+-- ── Réglages (registre unique : ViewerLogClassicDB.settings) ───────
 function ns.UI.GetSetting(key)
-    return (ViewerLogDB.settings or {})[key]
+    return (ViewerLogClassicDB.settings or {})[key]
 end
 
 function ns.UI.SetSetting(key, val)
-    ViewerLogDB.settings = ViewerLogDB.settings or {}
-    ViewerLogDB.settings[key] = val
+    ViewerLogClassicDB.settings = ViewerLogClassicDB.settings or {}
+    ViewerLogClassicDB.settings[key] = val
 end
 
 -- ── Registres de skin (clés faibles) ────────────────────────
