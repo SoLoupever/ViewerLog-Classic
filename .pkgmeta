@@ -8,7 +8,6 @@ move-folders:
   ViewerLog-Classic/ViewerLog-Classic_Recette: ViewerLog-Classic_Recette
   ViewerLog-Classic/ViewerLog-Classic_Reput: ViewerLog-Classic_Reput
   ViewerLog-Classic/ViewerLog-Classic_Tooltip: ViewerLog-Classic_Tooltip
-  ViewerLog-Classic/ViewerLog: ViewerLog
 
 ignore:
   - .github
